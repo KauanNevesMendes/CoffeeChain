@@ -1,0 +1,30 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Insumos | CoffeeChain{% endblock %}
+
+{% block breadcrumbs %}
+<nav aria-label="Breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'dashboard' %}">Início</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Insumos</li>
+    </ol>
+</nav>
+{% endblock %}
+
+{% block page_header %}
+<div class="page-header">
+    <h1 class="page-title">📦 Insumos</h1>
+    <p class="page-subtitle">Gerencie seu estoque de matérias-primas</p>
+</div>
+{% endblock %}
+
+{% block actions %}
+<div class="d-flex justify-content-end mb-4">
+    {% url 'input_add' as input_add_url %}
+    {% include "core/partials/button.html" with href=input_add_url label="➕ Novo Insumo" classes="btn btn-primary btn-lg" %}
+</div>
+{% endblock %}
+
+{% block content %}
+{% include "core/partials/listing_table.html" with object_list=object_list page_obj=page_obj headers_template="core/partials/input_table_headers.html" rows_template="core/partials/input_table_rows.html" empty_title="Nenhum insumo cadastrado" empty_message="Adicione insumos para acompanhar o estoque de matérias-primas." %}
+{% endblock %}

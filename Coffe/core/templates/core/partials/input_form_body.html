@@ -1,0 +1,13 @@
+{% url 'input_list' as input_list_url %}
+<form method="post" novalidate>
+    {% csrf_token %}
+
+    {% for field in form %}
+        {% include "core/partials/field.html" with field=field %}
+    {% endfor %}
+
+    <div class="d-flex gap-2 mt-4">
+        {% include "core/partials/button.html" with type="submit" label="💾 Salvar Insumo" classes="btn btn-primary btn-lg" %}
+        {% include "core/partials/button.html" with href=input_list_url label="Cancelar" classes="btn btn-secondary btn-lg" %}
+    </div>
+</form>

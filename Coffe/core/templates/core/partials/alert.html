@@ -1,0 +1,7 @@
+<div class="ui-alert alert alert-{{ variant|default:'info' }}{% if dismissible %} alert-dismissible fade show{% endif %}"
+    role="{{ role|default:'alert' }}">
+    {% if title %}<strong>{{ title }}</strong> {% endif %}{{ message }}
+    {% if dismissible %}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar aviso"></button>
+    {% endif %}
+</div>

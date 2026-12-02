@@ -1,0 +1,24 @@
+{% for item in object_list %}
+<tr class="{% if item.below_minimum %}low-stock-row{% endif %}">
+    <td><strong>{{ item.name }}</strong></td>
+    <td>
+        {% include "core/partials/status_badge.html" with status="info" label=item.get_type_display %}
+    </td>
+    <td class="text-end ui-number">R$ {{ item.unit_price }}</td>
+    <td class="text-end ui-number"><strong>{{ item.stock_quantity }}</strong></td>
+    <td class="text-end ui-number">{{ item.minimum_stock }}</td>
+    <td>
+        {% if item.below_minimum %}
+            {% include "core/partials/status_badge.html" with status="danger" label="⚠️ CRÍTICO" %}
+        {% else %}
+            {% include "core/partials/status_badge.html" with status="success" label="✓ OK" %}
+        {% endif %}
+    </td>
+    <td>
+        {% url 'input_edit' item.pk as edit_url %}
+        {% url 'input_delete' item.pk as delete_url %}
+        {% include "core/partials/button.html" with href=edit_url label="✏️ Editar" classes="btn btn-sm btn-outline-primary" %}
+        {% include "core/partials/button.html" with href=delete_url label="🗑️ Excluir" classes="btn btn-sm btn-outline-danger" %}
+    </td>
+</tr>
+{% endfor %}

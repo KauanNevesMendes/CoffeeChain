@@ -1,0 +1,76 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="CoffeeChain - Sistema de Gestão de Fábrica de Café">
+    <meta name="theme-color" content="#402b18">
+    <title>{% block title %}CoffeeChain{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link href="{% static 'css/tokens.css' %}" rel="stylesheet">
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'dashboard' %}">
+                <span class="navbar-brand-mark" aria-hidden="true">☕</span>
+                <strong>CoffeeChain</strong>
+            </a>
+            <div class="navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    {% if user.is_authenticated %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'supplier_list' %}">Fornecedores</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'input_list' %}">Insumos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'movement_list' %}">Movimentações</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'recipe_list' %}">Receitas</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'recipe_inspiration' %}">Inspiração</a></li>
+                    {% endif %}
+                </ul>
+                {% if user.is_authenticated %}
+                <div class="navbar-actions d-flex align-items-center gap-3">
+                    <span class="navbar-text navbar-user">👤 {{ user.username }}</span>
+                    <a class="btn btn-outline-light btn-sm" href="{% url 'logout' %}">Sair</a>
+                </div>
+                {% else %}
+                <div class="navbar-actions d-flex align-items-center">
+                    <a class="btn btn-outline-light btn-sm" href="{% url 'login' %}">Login</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="container py-4">
+        <!-- MENSAGENS -->
+        {% if messages %}
+        <div class="mb-4">
+            {% for message in messages %}
+                {% include "core/partials/alert.html" with message=message variant=message.tags dismissible="yes" %}
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% block breadcrumbs %}{% endblock %}
+        {% block page_header %}{% endblock %}
+        {% block actions %}{% endblock %}
+
+        <!-- CONTEÚDO -->
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="mt-5">
+        <p>&copy; 2026 CoffeeChain. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- SCRIPTS -->
+    {% block scripts %}
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    {% endblock %}
+</body>
+</html>

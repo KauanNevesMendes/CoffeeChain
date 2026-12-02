@@ -1,0 +1,24 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center min-vh-100">
+    <div class="col-md-6">
+        <div class="card border-danger text-center">
+            <div class="card-body p-5">
+                <h1 class="display-4 text-danger mb-3">🔒 403</h1>
+                <h2 class="mb-3">Acesso Negado</h2>
+                <p class="text-muted mb-4">
+                    Você não tem permissão para acessar esta página.
+                </p>
+                <p class="text-muted small mb-4">
+                    Se acredita que isto é um erro, entre em contato com o administrador do sistema.
+                </p>
+                <a href="{% url 'dashboard' %}" class="btn btn-primary btn-lg">
+                    ← Voltar ao Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

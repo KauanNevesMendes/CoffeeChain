@@ -1,0 +1,49 @@
+:root {
+  --neutral-900: #2B1D16;
+  --neutral-700: #4E392B;
+  --neutral-500: #705D4E;
+  --neutral-300: #D5C6B5;
+  --neutral-100: #F5EEE5;
+  --neutral-0: #FFFCF8;
+  --neutral-0-rgb: 255, 252, 248;
+
+  --accent: #70452E;
+  --accent-hover: #56331F;
+  --accent-light: #F2E4D6;
+
+  --status-success: #16A34A;
+  --status-success-bg: #DCFCE7;
+  --status-success-text: #166534;
+  --status-warning: #D97706;
+  --status-warning-bg: #FEF3C7;
+  --status-warning-text: #92400E;
+  --status-danger: #DC2626;
+  --status-danger-bg: #FEE2E2;
+  --status-danger-text: #991B1B;
+
+  --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-num: 'JetBrains Mono', ui-monospace, monospace;
+  --font-size-12: 12px;
+  --font-size-14: 14px;
+  --font-size-16: 16px;
+  --font-size-20: 20px;
+  --font-size-24: 24px;
+  --font-size-32: 32px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  --shadow: 0 2px 6px rgba(64, 43, 24, .06), 0 8px 24px rgba(64, 43, 24, .05);
+  --focus-ring: 0 0 0 3px rgba(112, 69, 46, .35);
+}

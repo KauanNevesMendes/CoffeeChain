@@ -1,0 +1,15 @@
+{% if href and not disabled and not loading %}
+<a class="ui-button {{ classes|default:'btn btn-primary' }}" href="{{ href }}">
+    {{ label }}
+</a>
+{% else %}
+<button
+    class="ui-button {{ classes|default:'btn btn-primary' }}{% if loading %} is-loading{% endif %}"
+    type="{{ type|default:'button' }}"
+    {% if disabled or loading %}disabled{% endif %}
+    {% if loading %}aria-busy="true" aria-label="{{ loading_text|default:'Carregando...' }}"{% endif %}
+>
+    {% if loading %}<span class="spinner-border spinner-border-sm" aria-hidden="true"></span>{% endif %}
+    {{ label }}
+</button>
+{% endif %}

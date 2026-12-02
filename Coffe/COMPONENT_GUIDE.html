@@ -1,0 +1,278 @@
+<!-- 
+GUIA DE COMPONENTES VISUAIS - CoffeeChain
+Use este arquivo como referência para adicionar novos componentes ao seu site
+-->
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Componentes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/css/tokens.css" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body>
+<div class="container py-5">
+
+<!-- BOTÕES -->
+<section class="mb-5">
+    <h2 class="mb-4">🔘 Botões</h2>
+    <div class="row g-3">
+        <div class="col-md-6">
+            <h5>Variações Coloridas</h5>
+            <button class="btn btn-primary me-2">Primary</button>
+            <button class="btn btn-secondary me-2">Secondary</button>
+            <button class="btn btn-success me-2">Success</button>
+            <button class="btn btn-danger me-2">Danger</button>
+            <button class="btn btn-warning me-2">Warning</button>
+            <button class="btn btn-info me-2">Info</button>
+        </div>
+        <div class="col-md-6">
+            <h5>Tamanhos</h5>
+            <button class="btn btn-primary btn-sm me-2">Pequeno</button>
+            <button class="btn btn-primary me-2">Padrão</button>
+            <button class="btn btn-primary btn-lg">Grande</button>
+        </div>
+    </div>
+    <div class="mt-3">
+        <h5>Outline</h5>
+        <button class="btn btn-outline-primary me-2">Outline Primary</button>
+        <button class="btn btn-outline-success me-2">Outline Success</button>
+        <button class="btn btn-outline-danger">Outline Danger</button>
+    </div>
+</section>
+
+<!-- CARTÕES ESTATÍSTICOS -->
+<section class="mb-5">
+    <h2 class="mb-4">📊 Cartões Estatísticos</h2>
+    <div class="dashboard-grid">
+        <div class="stat-card success">
+            <div class="stat-label">Vendas</div>
+            <div class="stat-value">1,234</div>
+            <div class="stat-unit">este mês</div>
+        </div>
+        <div class="stat-card warning">
+            <div class="stat-label">Avisos</div>
+            <div class="stat-value">12</div>
+            <div class="stat-unit">pendentes</div>
+        </div>
+        <div class="stat-card danger">
+            <div class="stat-label">Crítico</div>
+            <div class="stat-value">3</div>
+            <div class="stat-unit">itens</div>
+        </div>
+        <div class="stat-card info">
+            <div class="stat-label">Total</div>
+            <div class="stat-value">5,678</div>
+            <div class="stat-unit">registros</div>
+        </div>
+    </div>
+</section>
+
+<!-- BADGES -->
+<section class="mb-5">
+    <h2 class="mb-4">🏷️ Badges</h2>
+    <div>
+        <span class="badge badge-primary me-2">Primary</span>
+        <span class="badge badge-success me-2">Success</span>
+        <span class="badge badge-danger me-2">Danger</span>
+        <span class="badge badge-warning me-2">Warning</span>
+        <span class="badge badge-info">Info</span>
+    </div>
+</section>
+
+<!-- ALERTAS -->
+<section class="mb-5">
+    <h2 class="mb-4">⚠️ Alertas</h2>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <strong>Sucesso!</strong> Operação realizada com sucesso.
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+        <strong>Aviso!</strong> Verifique os dados antes de continuar.
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <strong>Erro!</strong> Algo deu errado. Tente novamente.
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    <div class="alert alert-info alert-dismissible fade show" role="alert">
+        <strong>Informação:</strong> Mais detalhes sobre esta ação.
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+</section>
+
+<!-- CARDS -->
+<section class="mb-5">
+    <h2 class="mb-4">🎴 Cards</h2>
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    Card com Header
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Título</h5>
+                    <p class="card-text">Descrição ou conteúdo do card.</p>
+                    <button class="btn btn-primary btn-sm">Ação</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Card Simples</h5>
+                    <p class="card-text">Sem header, apenas conteúdo.</p>
+                </div>
+                <div class="card-footer">
+                    Footer opcional
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-success">
+                <div class="card-body">
+                    <h5 class="card-title text-success">Card com Borda</h5>
+                    <p class="card-text">Card com borda destacada.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TABELAS -->
+<section class="mb-5">
+    <h2 class="mb-4">📋 Tabelas</h2>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>João Silva</strong></td>
+                <td>joao@example.com</td>
+                <td><span class="badge badge-success">✓ Ativo</span></td>
+                <td>
+                    <a href="#" class="btn btn-sm btn-outline-primary">Editar</a>
+                    <a href="#" class="btn btn-sm btn-outline-danger">Excluir</a>
+                </td>
+            </tr>
+            <tr class="low-stock-row">
+                <td><strong>Maria Santos</strong></td>
+                <td>maria@example.com</td>
+                <td><span class="badge badge-warning">⚠️ Aviso</span></td>
+                <td>
+                    <a href="#" class="btn btn-sm btn-outline-primary">Editar</a>
+                    <a href="#" class="btn btn-sm btn-outline-danger">Excluir</a>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Carlos Costa</strong></td>
+                <td>carlos@example.com</td>
+                <td><span class="badge badge-danger">✗ Inativo</span></td>
+                <td>
+                    <a href="#" class="btn btn-sm btn-outline-primary">Editar</a>
+                    <a href="#" class="btn btn-sm btn-outline-danger">Excluir</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<!-- FORMULÁRIOS -->
+<section class="mb-5">
+    <h2 class="mb-4">📝 Formulários</h2>
+    <div class="row g-3">
+        <div class="col-md-6">
+            <h5>Componentes Básicos</h5>
+            <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" placeholder="seu@email.com">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Tipo de Usuário</label>
+                <select class="form-select">
+                    <option>Selecione uma opção</option>
+                    <option>Administrador</option>
+                    <option>Operador</option>
+                    <option>Visitante</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Observações</label>
+                <textarea class="form-control" rows="3" placeholder="Digite aqui..."></textarea>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <h5>Checkboxes e Radios</h5>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="check1" checked>
+                <label class="form-check-label" for="check1">Opção 1</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="check2">
+                <label class="form-check-label" for="check2">Opção 2</label>
+            </div>
+            <hr>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="radios" id="radio1" checked>
+                <label class="form-check-label" for="radio1">Opção A</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="radios" id="radio2">
+                <label class="form-check-label" for="radio2">Opção B</label>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TIPOGRAFIA -->
+<section class="mb-5">
+    <h2 class="mb-4">📖 Tipografia</h2>
+    <h1>Heading 1 - H1</h1>
+    <h2>Heading 2 - H2</h2>
+    <h3>Heading 3 - H3</h3>
+    <h4>Heading 4 - H4</h4>
+    <h5>Heading 5 - H5</h5>
+    <h6>Heading 6 - H6</h6>
+    <p class="lead">Parágrafo em destaque com classe <code>.lead</code></p>
+    <p>Parágrafo normal com texto regular e <strong>bold</strong>, <em>itálico</em>.</p>
+    <p class="text-muted">Texto em cor cinza (muted)</p>
+    <p><small>Texto pequeno em HTML</small></p>
+</section>
+
+<!-- UTILITÁRIOS -->
+<section>
+    <h2 class="mb-4">🛠️ Utilitários</h2>
+    <div class="mb-3">
+        <h5>Cores de Texto</h5>
+        <p class="text-primary">Texto primário</p>
+        <p class="text-success">Texto sucesso</p>
+        <p class="text-danger">Texto perigo</p>
+        <p class="text-muted">Texto muted</p>
+    </div>
+    <div class="mb-3">
+        <h5>Sombras</h5>
+        <div class="p-3 mb-2 shadow-sm">Shadow Small</div>
+        <div class="p-3 mb-2 shadow">Shadow Medium</div>
+        <div class="p-3 shadow-lg">Shadow Large</div>
+    </div>
+    <div>
+        <h5>Arredondamento</h5>
+        <div class="p-3 mb-2 rounded" style="background: #e9ecef;">Rounded</div>
+        <div class="p-3 rounded-lg" style="background: #e9ecef;">Rounded Large</div>
+    </div>
+</section>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

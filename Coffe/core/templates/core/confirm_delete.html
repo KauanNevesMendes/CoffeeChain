@@ -1,0 +1,31 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-5">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0">⚠️ Confirmar Exclusão</h5>
+            </div>
+            <div class="card-body">
+                <p class="text-center mb-4">
+                    Tem certeza de que deseja excluir este item?<br>
+                    <strong>Esta ação não pode ser desfeita.</strong>
+                </p>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-danger btn-lg flex-grow-1" type="submit">
+                            🗑️ Excluir Permanentemente
+                        </button>
+                        <a class="btn btn-secondary btn-lg flex-grow-1" href="javascript:window.history.back()">
+                            Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

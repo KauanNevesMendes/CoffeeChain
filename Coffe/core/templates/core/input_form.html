@@ -1,0 +1,26 @@
+{% extends 'core/base.html' %}
+
+{% block title %}{% if object %}Editar Insumo{% else %}Novo Insumo{% endif %} | CoffeeChain{% endblock %}
+
+{% block breadcrumbs %}
+{% endblock %}
+
+{% block page_header %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="page-header">
+            <h1 class="page-title">
+                {% if object %}✏️ Editar Insumo{% else %}➕ Novo Insumo{% endif %}
+            </h1>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        {% include "core/partials/card.html" with body_template="core/partials/input_form_body.html" %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,117 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">▶️ Simulação de Produção</h1>
+    <p class="page-subtitle">Verifique a disponibilidade de insumos para esta receita</p>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">🧁 {{ recipe.name }}</h5>
+            </div>
+            <div class="card-body">
+                <p class="mb-3">{{ recipe.description|default:"Sem descrição" }}</p>
+            </div>
+        </div>
+
+        {% if error %}
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <h5 class="alert-heading">⚠️ Insumos Insuficientes</h5>
+            <p class="mb-0">{{ error }}</p>
+            <hr>
+            <p class="mb-0 small">
+                Você precisa adquirir mais insumos antes de produzir este lote.
+            </p>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endif %}
+
+        {% if message %}
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <h5 class="alert-heading">✅ Produção Permitida</h5>
+            <p class="mb-0">{{ message }}</p>
+            <hr>
+            <p class="mb-0 small">
+                Todos os insumos necessários estão disponíveis em quantidade suficiente.
+            </p>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endif %}
+
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">📦 Insumos Necessários</h5>
+            </div>
+            <div class="card-body">
+                {% if recipe.recipeinput_set.all %}
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Insumo</th>
+                                <th>Quantidade Necessária</th>
+                                <th>Disponível</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in recipe.recipeinput_set.all %}
+                            <tr>
+                                <td><strong>{{ item.input_item.name }}</strong></td>
+                                <td>{{ item.quantity }}</td>
+                                <td>
+                                    {% if item.input_item.stock_quantity >= item.quantity %}
+                                        <span class="badge badge-success">✓ {{ item.input_item.stock_quantity }}</span>
+                                    {% else %}
+                                        <span class="badge badge-danger">✗ {{ item.input_item.stock_quantity }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if item.input_item.stock_quantity >= item.quantity %}
+                                        <small class="text-success">OK</small>
+                                    {% else %}
+                                        <small class="text-danger">Faltam {{ item.quantity|add:item.input_item.stock_quantity|add:"-2147483647"|add:"2147483647" }}</small>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="alert alert-info">
+                    Nenhum insumo cadastrado para esta receita.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">💰 Resumo</h5>
+            </div>
+            <div class="card-body">
+                <div class="stat-card info">
+                    <div class="stat-label">Custo Total</div>
+                    <div class="stat-value">R$ {{ recipe.total_cost }}</div>
+                </div>
+                <div class="stat-card warning mt-3">
+                    <div class="stat-label">Insumos</div>
+                    <div class="stat-value">{{ recipe.recipeinput_set.all|length }}</div>
+                    <div class="stat-unit">itens</div>
+                </div>
+            </div>
+        </div>
+
+        <a class="btn btn-secondary btn-lg w-100 mt-3" href="{% url 'recipe_list' %}">
+            ← Voltar
+        </a>
+    </div>
+</div>
+{% endblock %}
+

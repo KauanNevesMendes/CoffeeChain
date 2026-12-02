@@ -1,0 +1,21 @@
+<div class="ui-card card{% if classes %} {{ classes }}{% endif %}{% if disabled %} is-disabled{% endif %}{% if loading %} is-loading{% endif %}"
+    {% if disabled %}aria-disabled="true"{% endif %}
+    {% if loading %}aria-busy="true"{% endif %}>
+    {% if title %}
+    <div class="card-header">
+        {{ title }}
+    </div>
+    {% endif %}
+    <div class="card-body">
+        {% if body_template %}
+            {% include body_template %}
+        {% else %}
+            {{ body }}
+        {% endif %}
+    </div>
+    {% if footer_template %}
+    <div class="card-footer">
+        {% include footer_template %}
+    </div>
+    {% endif %}
+</div>
