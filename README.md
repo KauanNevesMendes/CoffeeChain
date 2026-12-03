@@ -1,61 +1,37 @@
-# CoffeeChain
+# CoffeeChain — Coffee Production Management System
 
-Sistema de gestão de fábrica de torrefação e empacotamento de café desenvolvido com Django.
+🇧🇷 **Português**
 
-## Requisitos
+O CoffeeChain é uma aplicação web desenvolvida com Django para gerenciar processos de uma fábrica de torrefação e empacotamento de café.
 
-- Python 3.10+
-- Django
-- requests
+O sistema reúne funcionalidades de controle de estoque, gerenciamento de fornecedores, movimentações de insumos e cadastro de receitas, incluindo simulação de disponibilidade de materiais.
 
-O banco padrão é SQLite (`db.sqlite3`), criado automaticamente pelas migrações. Não é necessário instalar ou iniciar um servidor de banco de dados.
+**Principais funcionalidades:**
+- Cadastro e gerenciamento de fornecedores.
+- Controle de insumos e estoque.
+- Registro de movimentações.
+- Gerenciamento de receitas e seus ingredientes.
+- Cálculo de custos.
+- Simulação de disponibilidade para produção.
+- Dashboard com indicadores.
+- Integração com APIs externas.
 
-## Instalação
+**Tecnologias:** Python, Django, SQLite, HTML5, CSS3, JavaScript e Bootstrap.
 
-1. Na pasta do projeto, crie e ative o ambiente virtual:
+🇺🇸 **English**
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
+CoffeeChain is a Django web application designed to manage coffee roasting and packaging factory operations.
 
-2. Instale dependências:
+The system combines inventory control, supplier management, ingredient movements and recipe management, including production availability simulation.
 
-```powershell
-pip install -r requirements.txt
-```
+**Main features:**
+- Supplier management.
+- Inventory and ingredient tracking.
+- Stock movement records.
+- Recipe and ingredient management.
+- Recipe cost calculation.
+- Production availability simulation.
+- Dashboard with key indicators.
+- External API integration.
 
-3. Crie o banco e as tabelas:
-
-```powershell
-python manage.py migrate
-```
-
-4. Crie um usuário administrador:
-
-```powershell
-python manage.py createsuperuser
-```
-
-5. Inicie o servidor:
-
-```powershell
-python manage.py runserver
-```
-
-Por padrão, o arquivo do banco fica em `db.sqlite3` na pasta do projeto. Para usar um caminho persistente no servidor, configure a variável `SQLITE_DB_PATH` com o caminho completo do arquivo SQLite. O diretório precisa existir e permitir escrita pelo processo do Django.
-
-> Em hospedagens com sistema de arquivos temporário, os dados podem ser apagados em reinicializações ou novos deploys. Configure um disco/volume persistente para o arquivo SQLite. O GitHub armazena o código, mas não executa a aplicação Django.
-
-## Funcionalidades
-
-- Autenticação e controle de acesso usando permissões do Django.
-- Dashboard com cotação do dólar via AwesomeAPI.
-- CRUD de fornecedores, insumos, movimentações e receitas.
-- Importação de inspirações de receitas via API SampleAPIs.
-- Simulação de produção de lote com verificação de estoque.
-
-## Observações
-
-- O consumo de APIs externas trata exceções de rede para evitar falhas críticas.
-- O sistema usa Django ORM e não faz SQL cru.
+**Technologies:** Python, Django, SQLite, HTML5, CSS3, JavaScript and Bootstrap.
